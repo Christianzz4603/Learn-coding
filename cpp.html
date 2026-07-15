@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ — CodeLearn</title>
+<meta name="description" content="Learn C++ basics: variables, control flow, functions, and a worked example.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="mobile-bar">
+  <strong>CodeLearn</strong>
+  <button id="navToggle" aria-label="Toggle navigation">Menu</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="sidebar-brand">CodeLearn</a>
+    <div class="sidebar-tagline">Plain explanations for people learning to code</div>
+    <nav>
+      <h3>Get started</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+      </ul>
+      <h3>Languages</h3>
+      <ul>
+        <li><a href="python.html">Python</a></li>
+        <li><a href="cpp.html" class="active">C++</a></li>
+        <li><a href="java.html">Java</a></li>
+        <li><a href="javascript.html">JavaScript</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <div class="content-inner">
+      <span class="eyebrow">Language guide</span>
+      <h1>C++</h1>
+      <p class="lede">
+        C++ gives you direct control over memory and hardware, which makes it fast but also
+        more explicit than Python — you have to state the type of every variable and compile
+        your code before it runs. It's widely used in games, operating systems, and anywhere
+        performance matters.
+      </p>
+
+      <h2>Hello, World</h2>
+      <p class="code-label">c++</p>
+      <pre><code>#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; "Hello, World!" &lt;&lt; std::endl;
+    return 0;
+}</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> <code>#include &lt;iostream&gt;</code> pulls in the library
+        needed for input/output. Every C++ program starts running from <code>main()</code>.
+        <code>std::cout &lt;&lt;</code> sends text to the screen, and <code>return 0;</code> tells
+        the operating system the program finished successfully.
+      </div>
+
+      <h2>Variables &amp; types</h2>
+      <p class="code-label">c++</p>
+      <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::string name = "Ada";
+    int age = 28;
+    double height = 1.65;
+    bool is_student = false;
+
+    std::cout &lt;&lt; name &lt;&lt; " " &lt;&lt; age &lt;&lt; " " &lt;&lt; height &lt;&lt; std::endl;
+    return 0;
+}</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> Unlike Python, C++ requires you to declare a variable's
+        type up front — <code>int</code> for whole numbers, <code>double</code> for decimals,
+        <code>std::string</code> for text, <code>bool</code> for true/false. This is called
+        "static typing," and it's checked when the code compiles, before it ever runs.
+      </div>
+
+      <h2>Control flow</h2>
+      <p class="code-label">c++</p>
+      <pre><code>int temperature = 15;
+
+if (temperature &gt; 25) {
+    std::cout &lt;&lt; "It's warm out." &lt;&lt; std::endl;
+} else if (temperature &gt; 10) {
+    std::cout &lt;&lt; "It's mild." &lt;&lt; std::endl;
+} else {
+    std::cout &lt;&lt; "It's cold, grab a jacket." &lt;&lt; std::endl;
+}
+
+for (int i = 0; i &lt; 3; i++) {
+    std::cout &lt;&lt; "Loop iteration: " &lt;&lt; i &lt;&lt; std::endl;
+}</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> Curly braces <code>{ }</code> mark the start and end of a
+        block instead of indentation. The <code>for</code> loop has three parts separated by
+        semicolons: a starting value (<code>int i = 0</code>), a condition to keep looping
+        (<code>i &lt; 3</code>), and what happens after each pass (<code>i++</code>, which adds 1 to <code>i</code>).
+      </div>
+
+      <h2>Functions</h2>
+      <p class="code-label">c++</p>
+      <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+std::string greet(std::string person_name) {
+    return "Hello, " + person_name + "!";
+}
+
+int main() {
+    std::string message = greet("Sam");
+    std::cout &lt;&lt; message &lt;&lt; std::endl;
+    return 0;
+}</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> A function's declaration states the type it returns
+        (<code>std::string</code>), its name (<code>greet</code>), and the type of each
+        parameter it accepts. C++ checks at compile time that you're passing in and returning
+        the right types — this catches many mistakes before the program ever runs.
+      </div>
+
+      <h2>A small example program</h2>
+      <p>This program averages a list of numbers and reports whether the average passes a threshold.</p>
+      <p class="code-label">c++</p>
+      <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+double average(std::vector&lt;int&gt; numbers) {
+    int total = 0;
+    for (int n : numbers) {
+        total += n;
+    }
+    return static_cast&lt;double&gt;(total) / numbers.size();
+}
+
+int main() {
+    std::vector&lt;int&gt; scores = {72, 88, 95, 60, 79};
+    double result = average(scores);
+
+    std::cout &lt;&lt; "Average score: " &lt;&lt; result &lt;&lt; std::endl;
+
+    if (result &gt;= 70) {
+        std::cout &lt;&lt; "Passing average." &lt;&lt; std::endl;
+    } else {
+        std::cout &lt;&lt; "Below passing average." &lt;&lt; std::endl;
+    }
+    return 0;
+}</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> <code>std::vector&lt;int&gt;</code> is a resizable list of
+        integers. The loop <code>for (int n : numbers)</code> is a "range-based for loop" that
+        visits each element in turn. <code>static_cast&lt;double&gt;</code> converts the integer
+        total to a decimal before dividing, so the division doesn't truncate the result.
+      </div>
+
+      <h2>Where to go next</h2>
+      <ul>
+        <li>Install a compiler like <code>g++</code> (or use an online one) to run these examples.</li>
+        <li>Look into pointers and references — they're what makes C++ distinct from higher-level languages.</li>
+        <li>Reference: <a href="https://en.cppreference.com/" target="_blank" rel="noopener">cppreference.com</a>.</li>
+      </ul>
+
+      <nav class="page-nav">
+        <a href="python.html"><span class="label">Back</span>Python</a>
+        <a class="next" href="java.html"><span class="label">Next</span>Java</a>
+      </nav>
+    </div>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java — CodeLearn</title>
+<meta name="description" content="Learn Java basics: variables, control flow, functions, and a worked example.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="mobile-bar">
+  <strong>CodeLearn</strong>
+  <button id="navToggle" aria-label="Toggle navigation">Menu</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="sidebar-brand">CodeLearn</a>
+    <div class="sidebar-tagline">Plain explanations for people learning to code</div>
+    <nav>
+      <h3>Get started</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+      </ul>
+      <h3>Languages</h3>
+      <ul>
+        <li><a href="python.html">Python</a></li>
+        <li><a href="cpp.html">C++</a></li>
+        <li><a href="java.html" class="active">Java</a></li>
+        <li><a href="javascript.html">JavaScript</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <div class="content-inner">
+      <span class="eyebrow">Language guide</span>
+      <h1>Java</h1>
+      <p class="lede">
+        Java is a strict, structured language built around classes and objects. Code compiles
+        to "bytecode" that runs on the Java Virtual Machine (JVM), which is why Java programs
+        run the same way on Windows, macOS, or Linux without changes. It's common in enterprise
+        software, backend servers, and Android apps.
+      </p>
+
+      <h2>Hello, World</h2>
+      <p class="code-label">java</p>
+      <pre><code>public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> In Java, every piece of code lives inside a class — here,
+        <code>Hello</code>. The <code>main</code> method is the entry point every Java program
+        starts from. <code>System.out.println(...)</code> prints text to the screen, followed
+        by a new line. The file must be named <code>Hello.java</code> to match the class name.
+      </div>
+
+      <h2>Variables &amp; types</h2>
+      <p class="code-label">java</p>
+      <pre><code>String name = "Ada";
+int age = 28;
+double height = 1.65;
+boolean isStudent = false;
+
+System.out.println(name + " " + age + " " + height);</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> Like C++, Java is statically typed — every variable
+        declares its type (<code>String</code>, <code>int</code>, <code>double</code>,
+        <code>boolean</code>) up front, and that type can't change later. The <code>+</code>
+        operator joins strings and other values together when used with text.
+      </div>
+
+      <h2>Control flow</h2>
+      <p class="code-label">java</p>
+      <pre><code>int temperature = 15;
+
+if (temperature &gt; 25) {
+    System.out.println("It's warm out.");
+} else if (temperature &gt; 10) {
+    System.out.println("It's mild.");
+} else {
+    System.out.println("It's cold, grab a jacket.");
+}
+
+for (int i = 0; i &lt; 3; i++) {
+    System.out.println("Loop iteration: " + i);
+}</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> The <code>if</code> / <code>else if</code> / <code>else</code>
+        structure and the three-part <code>for</code> loop look almost identical to C++ — Java
+        borrowed this syntax deliberately, so skills transfer between the two languages.
+      </div>
+
+      <h2>Functions (methods)</h2>
+      <p class="code-label">java</p>
+      <pre><code>public class Greeter {
+    static String greet(String personName) {
+        return "Hello, " + personName + "!";
+    }
+
+    public static void main(String[] args) {
+        String message = greet("Sam");
+        System.out.println(message);
+    }
+}</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> In Java, functions are called "methods" because they live
+        inside a class. <code>static</code> means the method belongs to the class itself rather
+        than to a specific object of that class, so it can be called directly as <code>greet(...)</code>
+        from inside <code>main</code>.
+      </div>
+
+      <h2>A small example program</h2>
+      <p>This program averages a list of numbers and reports whether the average passes a threshold.</p>
+      <p class="code-label">java</p>
+      <pre><code>public class Average {
+    static double average(int[] numbers) {
+        int total = 0;
+        for (int n : numbers) {
+            total += n;
+        }
+        return (double) total / numbers.length;
+    }
+
+    public static void main(String[] args) {
+        int[] scores = {72, 88, 95, 60, 79};
+        double result = average(scores);
+
+        System.out.println("Average score: " + result);
+
+        if (result &gt;= 70) {
+            System.out.println("Passing average.");
+        } else {
+            System.out.println("Below passing average.");
+        }
+    }
+}</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> <code>int[] numbers</code> is an array of integers with a
+        fixed size. <code>(double) total</code> is a "cast" that converts the whole-number total
+        into a decimal before dividing, the same idea as <code>static_cast</code> in C++, so the
+        division isn't rounded down to a whole number.
+      </div>
+
+      <h2>Where to go next</h2>
+      <ul>
+        <li>Install a JDK (Java Development Kit) to compile and run these examples locally.</li>
+        <li>Learn about classes and objects — Java is built around them from the ground up.</li>
+        <li>Reference: <a href="https://docs.oracle.com/en/java/" target="_blank" rel="noopener">docs.oracle.com/en/java</a>.</li>
+      </ul>
+
+      <nav class="page-nav">
+        <a href="cpp.html"><span class="label">Back</span>C++</a>
+        <a class="next" href="javascript.html"><span class="label">Next</span>JavaScript</a>
+      </nav>
+    </div>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

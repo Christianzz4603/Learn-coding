@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python — CodeLearn</title>
+<meta name="description" content="Learn Python basics: variables, control flow, functions, and a worked example.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="mobile-bar">
+  <strong>CodeLearn</strong>
+  <button id="navToggle" aria-label="Toggle navigation">Menu</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="sidebar-brand">CodeLearn</a>
+    <div class="sidebar-tagline">Plain explanations for people learning to code</div>
+    <nav>
+      <h3>Get started</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+      </ul>
+      <h3>Languages</h3>
+      <ul>
+        <li><a href="python.html" class="active">Python</a></li>
+        <li><a href="cpp.html">C++</a></li>
+        <li><a href="java.html">Java</a></li>
+        <li><a href="javascript.html">JavaScript</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <div class="content-inner">
+      <span class="eyebrow">Language guide</span>
+      <h1>Python</h1>
+      <p class="lede">
+        Python is designed to read almost like plain English. There's no need to declare
+        types or manage memory by hand, which makes it a common first language and a
+        favorite for scripting, data work, and web backends.
+      </p>
+
+      <h2>Hello, World</h2>
+      <p class="code-label">python</p>
+      <pre><code>print("Hello, World!")</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> <code>print()</code> is a built-in function that writes text
+        to the screen. Whatever you put inside the parentheses — here, the text in quotes — is
+        what gets displayed. No extra setup is required to run this one line.
+      </div>
+
+      <h2>Variables &amp; types</h2>
+      <p class="code-label">python</p>
+      <pre><code>name = "Ada"        # a string (text)
+age = 28             # an integer (whole number)
+height = 1.65        # a float (decimal number)
+is_student = False   # a boolean (True or False)
+
+print(name, age, height, is_student)</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> Python figures out the type of a variable automatically
+        based on the value you assign — this is called "dynamic typing." You don't write
+        <code>int</code> or <code>string</code> anywhere; Python infers it. The <code>#</code>
+        symbol starts a comment, which Python ignores when running the code.
+      </div>
+
+      <h2>Control flow</h2>
+      <p class="code-label">python</p>
+      <pre><code>temperature = 15
+
+if temperature > 25:
+    print("It's warm out.")
+elif temperature > 10:
+    print("It's mild.")
+else:
+    print("It's cold, grab a jacket.")
+
+for number in range(3):
+    print("Loop iteration:", number)</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> Python uses indentation (whitespace) instead of curly
+        braces to mark which lines belong to a block. <code>elif</code> means "else if," letting
+        you check additional conditions. <code>range(3)</code> produces the numbers 0, 1, and 2,
+        so the loop runs three times.
+      </div>
+
+      <h2>Functions</h2>
+      <p class="code-label">python</p>
+      <pre><code>def greet(person_name):
+    return "Hello, " + person_name + "!"
+
+message = greet("Sam")
+print(message)</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> <code>def</code> starts a function definition. <code>person_name</code>
+        is a parameter — a placeholder for whatever value gets passed in when the function is
+        called. <code>return</code> sends a value back to wherever the function was called from.
+      </div>
+
+      <h2>A small example program</h2>
+      <p>This program asks nothing of the user — it just averages a list of numbers and reports whether the average passes a threshold.</p>
+      <p class="code-label">python</p>
+      <pre><code>def average(numbers):
+    return sum(numbers) / len(numbers)
+
+scores = [72, 88, 95, 60, 79]
+result = average(scores)
+
+print("Average score:", result)
+
+if result >= 70:
+    print("Passing average.")
+else:
+    print("Below passing average.")</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> <code>sum(numbers)</code> adds up every value in the list, and
+        <code>len(numbers)</code> counts how many values there are, so dividing one by the other
+        gives the average. Lists in Python are written with square brackets and can hold any
+        number of items.
+      </div>
+
+      <h2>Where to go next</h2>
+      <ul>
+        <li>Try changing the <code>scores</code> list and re-running the example above.</li>
+        <li>Look up Python's <code>list</code>, <code>dict</code>, and <code>str</code> methods — they cover most day-to-day tasks.</li>
+        <li>The official docs are at <a href="https://docs.python.org/3/" target="_blank" rel="noopener">docs.python.org</a>.</li>
+      </ul>
+
+      <nav class="page-nav">
+        <a href="index.html"><span class="label">Back to</span>Home</a>
+        <a class="next" href="cpp.html"><span class="label">Next</span>C++</a>
+      </nav>
+    </div>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

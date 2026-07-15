@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript — CodeLearn</title>
+<meta name="description" content="Learn JavaScript basics: variables, control flow, functions, and a worked example.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="mobile-bar">
+  <strong>CodeLearn</strong>
+  <button id="navToggle" aria-label="Toggle navigation">Menu</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="sidebar-brand">CodeLearn</a>
+    <div class="sidebar-tagline">Plain explanations for people learning to code</div>
+    <nav>
+      <h3>Get started</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+      </ul>
+      <h3>Languages</h3>
+      <ul>
+        <li><a href="python.html">Python</a></li>
+        <li><a href="cpp.html">C++</a></li>
+        <li><a href="java.html">Java</a></li>
+        <li><a href="javascript.html" class="active">JavaScript</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <div class="content-inner">
+      <span class="eyebrow">Language guide</span>
+      <h1>JavaScript</h1>
+      <p class="lede">
+        JavaScript runs in every web browser, which makes it the language behind interactive
+        websites — button clicks, form validation, live updates without reloading the page.
+        Through Node.js, it also runs outside the browser, on servers.
+      </p>
+
+      <h2>Hello, World</h2>
+      <p class="code-label">javascript</p>
+      <pre><code>console.log("Hello, World!");</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> <code>console.log()</code> prints a value to the console —
+        in a browser, that's the developer tools panel; in Node.js, it's the terminal. No setup
+        or compiling is needed; the code runs as-is.
+      </div>
+
+      <h2>Variables &amp; types</h2>
+      <p class="code-label">javascript</p>
+      <pre><code>let name = "Ada";
+let age = 28;
+let height = 1.65;
+let isStudent = false;
+
+console.log(name, age, height, isStudent);</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> Like Python, JavaScript is dynamically typed — <code>let</code>
+        declares a variable without specifying its type, and JavaScript figures out the type from
+        the value. Numbers (whole or decimal) share a single type, unlike C++ or Java which split
+        them into <code>int</code> and <code>double</code>.
+      </div>
+
+      <h2>Control flow</h2>
+      <p class="code-label">javascript</p>
+      <pre><code>let temperature = 15;
+
+if (temperature > 25) {
+    console.log("It's warm out.");
+} else if (temperature > 10) {
+    console.log("It's mild.");
+} else {
+    console.log("It's cold, grab a jacket.");
+}
+
+for (let i = 0; i < 3; i++) {
+    console.log("Loop iteration:", i);
+}</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> The syntax here closely mirrors Java and C++ — curly braces
+        for blocks, the same three-part <code>for</code> loop. This C-style syntax is shared
+        across many languages, so once you know it in one, you largely know it in the others.
+      </div>
+
+      <h2>Functions</h2>
+      <p class="code-label">javascript</p>
+      <pre><code>function greet(personName) {
+    return "Hello, " + personName + "!";
+}
+
+let message = greet("Sam");
+console.log(message);</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> <code>function</code> declares a function, similar to
+        <code>def</code> in Python. JavaScript doesn't require you to declare parameter or
+        return types — like Python, it figures types out as the code runs.
+      </div>
+
+      <h2>A small example program</h2>
+      <p>This program averages a list of numbers and reports whether the average passes a threshold.</p>
+      <p class="code-label">javascript</p>
+      <pre><code>function average(numbers) {
+    let total = 0;
+    for (let n of numbers) {
+        total += n;
+    }
+    return total / numbers.length;
+}
+
+let scores = [72, 88, 95, 60, 79];
+let result = average(scores);
+
+console.log("Average score:", result);
+
+if (result >= 70) {
+    console.log("Passing average.");
+} else {
+    console.log("Below passing average.");
+}</code></pre>
+      <div class="explain">
+        <strong>Explanation:</strong> <code>[72, 88, 95, 60, 79]</code> is an array, JavaScript's
+        version of a list. <code>for (let n of numbers)</code> visits each element in turn —
+        the <code>of</code> keyword iterates over values, as opposed to <code>for...in</code>,
+        which iterates over index positions.
+      </div>
+
+      <h2>Where to go next</h2>
+      <ul>
+        <li>Open your browser's developer console (usually F12) and try these examples directly.</li>
+        <li>Learn the Document Object Model (DOM) — how JavaScript changes what's on a web page.</li>
+        <li>Reference: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener">MDN Web Docs</a>.</li>
+      </ul>
+
+      <nav class="page-nav">
+        <a href="java.html"><span class="label">Back</span>Java</a>
+        <a class="next" href="index.html"><span class="label">Back to</span>Home</a>
+      </nav>
+    </div>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
